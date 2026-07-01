@@ -386,7 +386,7 @@ ANSC_STATUS CosaDmlDIDownloadNow(ANSC_HANDLE hContext)
 	int dl_status = 0;
 	int ret = RETURN_ERR, res = 0;
 	char valid_fw[VALID_fW_LEN]={0};
-        char pHttpUrl[CM_HTTPURL_LEN] = {'0'};
+        char pHttpUrl[CM_HTTPURL_LEN] = {0};
         errno_t rc = -1;
         int ind = -1;
 	
@@ -401,7 +401,7 @@ ANSC_STATUS CosaDmlDIDownloadNow(ANSC_HANDLE hContext)
 			return ANSC_STATUS_FAILURE;		
 		}
 
-                rc =  strcpy_s(pHttpUrl,sizeof(pHttpUrl), "'");
+                //rc =  strcpy_s(pHttpUrl,sizeof(pHttpUrl), "'");
                 if(rc != EOK)
                 {
                   ERR_CHK(rc);
@@ -428,7 +428,8 @@ ANSC_STATUS CosaDmlDIDownloadNow(ANSC_HANDLE hContext)
                   return ANSC_STATUS_FAILURE;
                  }
 
-               rc =   strcat_s(pHttpUrl,sizeof(pHttpUrl), "'");
+               //rc =   strcat_s(pHttpUrl,sizeof(pHttpUrl), "'");
+	                       CcspTraceError(("[A]Final Download URL: [%s]\n", pHttpUrl));
                if(rc != EOK)
                {
                   ERR_CHK(rc);
@@ -594,13 +595,14 @@ void *FWDL_ThreadFunc(void *args)
 	int ret = RETURN_ERR;
 	ULONG reboot_ready_status = 0;
 	FILE *log_wget = NULL;
-	    
+	            CcspTraceError((" [A] Enters FWDL threadfunction \n"));
 	pthread_detach(pthread_self());
-
+	        CcspTraceError((" [A] Enter before cm_hal+HTTP_Download \n"));
 	ret = cm_hal_HTTP_Download ();
+        CcspTraceError((" [A] Enter after cm_hal+HTTP_Download \n"));
         if( ret == RETURN_ERR)
         {
-                CcspTraceError((" Failed to start download \n"));
+                CcspTraceError((" [A] Failed to start download \n"));
                 return NULL;
         }
         else
